@@ -1,0 +1,23 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>特斯拉露营过夜电量估算</title>
+<style>body{font-family:system-ui,sans-serif;background:#0d1117;color:#e6edf3;margin:0;padding:24px}
+main{max-width:480px;margin:auto}label{display:block;margin:14px 0 4px;color:#9da7b3}
+input{width:100%;padding:10px;font-size:16px;border-radius:8px;border:1px solid #30363d;background:#161b22;color:#e6edf3;box-sizing:border-box}
+#out{margin-top:20px;line-height:1.9;font-size:17px}</style></head><body><main>
+<h2>🚗 露营过夜电量估算</h2>
+<label>当前电量 %</label><input id="soc" type="number" value="85">
+<label>车外温度 ℃</label><input id="out_t" type="number" value="-5">
+<label>车内目标温度 ℃</label><input id="in_t" type="number" value="21">
+<label>睡觉小时数</label><input id="hrs" type="number" value="8">
+<label>电池容量 kWh</label><input id="cap" type="number" value="57">
+<div id="out"></div>
+<script>
+function calc(){const soc=+document.getElementById('soc').value,ot=+document.getElementById('out_t').value,
+it=+document.getElementById('in_t').value,h=+document.getElementById('hrs').value,cap=+document.getElementById('cap').value;
+// 实测校准: 温差27.3℃时约1.2kWh/h(含哨兵), 按温差线性缩放
+const rate=Math.max(0.3,1.2*(it-ot)/27.3),use=rate*h,left=soc-use/cap*100;
+document.getElementById('out').innerHTML=`估算耗电约 <b>${use.toFixed(1)} 度</b>（${rate.toFixed(2)} 度/小时）<br>醒来剩余约 <b>${left.toFixed(0)}%</b>`+
+(left<30?'<br>⚠️ 睡前建议补电到 85% 以上':'<br>✅ 够睡一夜');}
+document.querySelectorAll('input').forEach(i=>i.oninput=calc);calc();
+</script></main></body></html>
