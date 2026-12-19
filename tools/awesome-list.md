@@ -20,3 +20,11 @@
 - OrganicMaps — 离线地图
 
 > 只收录链接，不搬运代码；用之前看各自许可证。
+
+## 2026-12-19 前沿热门（GitHub Trending）
+- google-gemini/gemini-skills — 谷歌官方 Gemini 技能库
+- headroomlabs-ai/headroom — 压缩工具输出省 token，JSON 可省 60-95%
+- firecrawl/firecrawl — 给 AI 智能体接网页抓取
+- mem0ai/mem0 — AI 智能体记忆层
+- trycua/cua — 跨系统电脑操控智能体
+- obra/superpowers — 智能体技能框架
